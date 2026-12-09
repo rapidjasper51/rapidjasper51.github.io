@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.1网页版无需安装直接打开_浏览器在线使用指南_免下载即时访问</title>
+<meta name="description" content="云栖轻站提供9.1网页版无需安装直接打开的在线使用指引，浏览器输入网址即可访问，免下载免安装，覆盖多端设备使用场景与安全说明。">
+<meta name="keywords" content="9.1网页版无需安装直接打开,浏览器在线使用,免下载,即开即用">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.yunqistation.example/">
+<meta property="og:title" content="9.1网页版无需安装直接打开_浏览器在线使用指南">
+<meta property="og:description" content="无需下载、无需安装，在浏览器中直接打开使用，多端同步，即开即用。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "云栖轻站",
+  "alternateName": "云栖轻站网页版",
+  "url": "https://www.yunqistation.example/",
+  "description": "9.1网页版无需安装直接打开的在线使用说明与功能解析，浏览器即开即用。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "云栖轻站",
+    "url": "https://www.yunqistation.example/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.yunqistation.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+  :root{
+    --brand:#1f6feb;
+    --brand-deep:#0b3d91;
+    --brand-soft:#e8f0ff;
+    --accent:#00b3a4;
+    --ink:#12203a;
+    --ink-2:#3b4a66;
+    --ink-3:#6a7891;
+    --line:#dbe3f0;
+    --bg:#f6f9ff;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 8px 30px rgba(18,32,58,.08);
+    --shadow-lg:0 18px 48px rgba(18,32,58,.14);
+    --max:1160px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-deep);text-decoration:none;}
+  a:hover,a:focus-visible{color:var(--brand);text-decoration:underline;}
+  :focus-visible{outline:3px solid rgba(31,111,235,.45);outline-offset:2px;border-radius:6px;}
+  .wrap{width:min(100% - 2rem,var(--max));margin-inline:auto;}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.6rem 1rem;z-index:999;}
+  .skip:focus{left:1rem;top:1rem;}
+
+  /* ============ header ============ */
+  header.site{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:.04em;color:var(--ink);}
+  .logo:hover{text-decoration:none;color:var(--brand-deep);}
+  .logo-mark{
+    width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+    display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+  }
+  nav.main{margin-left:auto;}
+  nav.main ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;}
+  nav.main a{
+    display:block;padding:.5rem .8rem;border-radius:10px;
+    color:var(--ink-2);font-size:.94rem;font-weight:600;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none;}
+  .nav-cta{
+    display:inline-block;padding:.55rem 1.1rem;border-radius:11px;
+    background:var(--brand);color:#fff;font-weight:700;font-size:.92rem;
+    border:0;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .nav-cta:hover{background:var(--brand-deep);color:#fff;text-decoration:none;transform:translateY(-1px);box-shadow:var(--shadow);}
+  .burger{
+    display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);
+    border-radius:12px;background:#fff;cursor:pointer;padding:0;
+    align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  }
+  .burger span{display:block;width:20px;height:2px;background:var(--ink-2);border-radius:2px;transition:.22s;}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* ============ hero ============ */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 82% -10%,rgba(0,179,164,.20),transparent 62%),
+      radial-gradient(760px 420px at 6% 0%,rgba(31,111,235,.20),transparent 60%),
+      linear-gradient(180deg,#ffffff,#eef4ff 90%);
+    padding:3.4rem 0 3rem;
+  }
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:2.4rem;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:#fff;border:1px solid var(--line);color:var(--brand-deep);
+    font-size:.82rem;font-weight:700;letter-spacing:.05em;
+    padding:.32rem .8rem;border-radius:999px;box-shadow:var(--shadow);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(0,179,164,.18);}
+  h1{
+    font-size:clamp(1.72rem,1.15rem + 2.6vw,3rem);
+    line-height:1.24;letter-spacing:-.01em;margin:1rem 0 .8rem;color:var(--ink);
+  }
+  h1 .hl{
+    background:linear-gradient(180deg,transparent 62%,rgba(0,179,164,.28) 62%);
+    padding:0 .12em;border-radius:2px;
+  }
+  .hero p.lead{font-size:1.06rem;color:var(--ink-2);margin:0 0 1.5rem;max-width:34em;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    padding:.8rem 1.5rem;border-radius:13px;font-weight:700;font-size:.98rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(31,111,235,.32);}
+  .btn-primary:hover{background:var(--brand-deep);color:#fff;text-decoration:none;transform:translateY(-2px);box-shadow:0 14px 30px rgba(11,61,145,.3);}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2);}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand-deep);text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow);}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem;padding-top:1.4rem;border-top:1px dashed var(--line);}
+  .fact b{display:block;font-size:1.42rem;color:var(--brand-deep);line-height:1.2;}
+  .fact span{font-size:.85rem;color:var(--ink-3);}
+
+  .device{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow-lg);overflow:hidden;transform:rotate(-.6deg);
+  }
+  .device-top{display:flex;align-items:center;gap:.45rem;padding:.7rem .9rem;background:#f2f6ff;border-bottom:1px solid var(--line);}
+  .tl{width:10px;height:10px;border-radius:50%;}
+  .tl.r{background:#ff6058;}.tl.y{background:#ffbd2e;}.tl.g{background:#28c840;}
+  .url-pill{
+    margin-left:.4rem;flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;
+    font-size:.74rem;color:var(--ink-3);padding:.24rem .6rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .device-body{padding:1.1rem;}
+  .mini-hero{background:linear-gradient(135deg,var(--brand),#2f8ef7 55%,var(--accent));border-radius:13px;padding:1.15rem;color:#fff;}
+  .mini-hero b{font-size:1rem;display:block;}
+  .mini-hero small{opacity:.9;font-size:.78rem;}
+  .mini-line{height:8px;border-radius:6px;background:rgba(255,255,255,.42);margin-top:.7rem;}
+  .mini-line.s{width:66%;background:rgba(255,255,255,.3);}
+  .mini-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-top:.9rem;}
+  .mini-tile{background:#f4f8ff;border:1px solid var(--line);border-radius:10px;padding:.55rem .4rem;text-align:center;font-size:.7rem;color:var(--ink-3);font-weight:600;}
+  .mini-tile em{display:block;font-style:normal;font-size:1rem;color:var(--brand);margin-bottom:.15rem;}
+
+  /* ============ sections ============ */
+  section{padding:3.4rem 0;}
+  .sec-head{max-width:46rem;margin-bottom:2rem;}
+  .sec-tag{
+    display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;margin-bottom:.5rem;
+  }
+  h2{font-size:clamp(1.35rem,1.05rem + 1.15vw,1.95rem);line-height:1.32;margin:0 0 .65rem;letter-spacing:-.005em;}
+  h3{font-size:1.1rem;margin:0 0 .5rem;line-height:1.4;}
+  .sec-head p{margin:0;color:var(--ink-2);}
+
+  /* why cards */
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;box-shadow:var(--shadow);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#bcd2f6;}
+  .ico{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand-deep);font-size:1.25rem;margin-bottom:.9rem;font-weight:800;
+  }
+  .card p{margin:0;color:var(--ink-2);font-size:.94rem;}
+  .card ul{margin:.6rem 0 0;padding-left:1.1rem;color:var(--ink-2);font-size:.92rem;}
+  .card li{margin:.28rem 0;}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;counter-reset:step;}
+  .step{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem 1.2rem 1.2rem;box-shadow:var(--shadow);
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .step:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+  .step::before{
+    counter-increment:step;content:counter(step,decimal-leading-zero);
+    position:absolute;top:-14px;left:1.2rem;
+    background:var(--brand);color:#fff;font-weight:800;font-size:.8rem;
+    padding:.24rem .6rem;border-radius:8px;letter-spacing:.06em;
+  }
+  .step h3{font-size:1rem;margin-top:.3rem;}
+  .step p{margin:0;font-size:.9rem;color:var(--ink-2);}
+
+  /* compatibility table */
+  .table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
+  table{width:100%;border-collapse:collapse;min-width:620px;font-size:.93rem;}
+  caption{text-align:left;padding:1rem 1.2rem .4rem;color:var(--ink-3);font-size:.85rem;}
+  th,td{padding:.85rem 1.2rem;text-align:left;border-bottom:1px solid var(--line);}
+  thead th{background:#eef4ff;color:var(--brand-deep);font-size:.86rem;letter-spacing:.03em;white-space:nowrap;}
+  tbody tr:hover{background:#f8fbff;}
+  tbody tr:last-child td{border-bottom:0;}
+  .pill{
+    display:inline-block;padding:.14rem .6rem;border-radius:999px;font-size:.78rem;font-weight:700;
+  }
+  .pill.ok{background:rgba(0,179,164,.14);color:#056b62;}
+  .pill.mid{background:rgba(255,189,46,.22);color:#8a5b00;}
+  .pill.no{background:rgba(255,96,88,.15);color:#a0221b;}
+
+  /* scenario filter */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem;align-items:center;}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:.45rem 1rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+    transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep);transform:translateY(-1px);}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,111,235,.28);}
+  .search-box{display:flex;gap:.5rem;margin-left:auto;}
+  .search-box input{
+    width:clamp(150px,22vw,240px);padding:.5rem .9rem;border:1px solid var(--line);
+    border-radius:11px;font-size:.9rem;color:var(--ink);background:#fff;font-family:inherit;
+  }
+  .search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,111,235,.16);}
+  .sc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;}
+  .sc-card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem;
+    box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,opacity .2s ease;
+  }
+  .sc-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+  .sc-card h3{font-size:1rem;display:flex;align-items:center;gap:.5rem;}
+  .sc-card h3::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--accent);flex:0 0 auto;}
+  .sc-card p{margin:.4rem 0 0;font-size:.9rem;color:var(--ink-2);}
+  .empty-tip{display:none;padding:1.6rem;text-align:center;color:var(--ink-3);background:#fff;border:1px dashed var(--line);border-radius:14px;}
+  .empty-tip.show{display:block;}
+
+  /* feature list style */
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2.4rem;align-items:center;}
+  .feature-list{list-style:none;margin:0;padding:0;}
+  .feature-list li{
+    display:flex;gap:.9rem;padding:1rem 0;border-bottom:1px dashed var(--line);
+  }
+  .feature-list li:last-child{border-bottom:0;}
+  .feature-list .num{
+    flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--brand-soft);
+    color:var(--brand-deep);display:grid;place-items:center;font-weight:800;font-size:.85rem;
+  }
+  .feature-list b{display:block;font-size:.98rem;}
+  .feature-list span{font-size:.9rem;color:var(--ink-2);}
+  .figure{
+    background:linear-gradient(150deg,#fff,#eef4ff);
+    border:1px solid var(--line);border-radius:20px;padding:1rem;box-shadow:var(--shadow-lg);
+  }
+  .figure figcaption{font-size:.82rem;color:var(--ink-3);padding:.7rem .3rem 0;text-align:center;}
+
+  /* FAQ */
+  .faq{max-width:52rem;margin-inline:auto;}
+  .faq-item{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    margin-bottom:.7rem;overflow:hidden;box-shadow:var(--shadow);
+    transition:border-color .18s ease;
+  }
+  .faq-item:hover{border-color:#bcd2f6;}
+  .faq-q{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:1.05rem 1.25rem;background:none;border:0;cursor:pointer;
+    font-size:1rem;font-weight:700;color:var(--ink);text-align:left;font-family:inherit;
+  }
+  .faq-q:hover{color:var(--brand-deep);}
+  .faq-q .plus{
+    flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--brand-soft);
+    color:var(--brand-deep);display:grid;place-items:center;font-weight:800;
+    transition:transform .22s ease,background .18s ease;
+  }
+  .faq-q[aria-expanded="true"] .plus{transform:rotate(45deg);background:var(--brand);color:#fff;}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{margin:0;padding:0 1.25rem 1.15rem;color:var(--ink-2);font-size:.94rem;}
+
+  /* cta band */
+  .cta-band{
+    background:linear-gradient(120deg,var(--brand-deep),var(--brand) 55%,#2f8ef7 100%);
+    border-radius:22px;color:#fff;padding:2.4rem;display:grid;
+    grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:1.8rem;align-items:center;
+    box-shadow:var(--shadow-lg);
+  }
+  .cta-band h2{color:#fff;margin-top:0;}
+  .cta-band p{margin:.4rem 0 0;color:rgba(255,255,255,.88);}
+  .cta-band .btn-primary{background:#fff;color:var(--brand-deep);box-shadow:none;}
+  .cta-band .btn-primary:hover{background:#eaf1ff;color:var(--brand-deep);}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:flex-end;}
+  .cta-band .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.42);color:#fff;}
+  .cta-band .btn-ghost:hover{background:rgba(255,255,255,.22);color:#fff;}
+
+  /* footer */
+  footer.site{
+    background:#0e1c33;color:#c3cfe3;padding:3rem 0 1.4rem;margin-top:1rem;
+  }
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem;}
+  footer.site .logo{color:#fff;}
+  footer.site .logo:hover{color:#fff;}
+  footer.site p{font-size:.9rem;color:#93a4bf;margin:.8rem 0 0;}
+  footer.site h4{color:#fff;font-size:.92rem;margin:0 0 .8rem;letter-spacing:.04em;}
+  footer.site ul{list-style:none;margin:0;padding:0;}
+  footer.site li{margin:.42rem 0;}
+  footer.site a{color:#b9c7dd;font-size:.9rem;}
+  footer.site a:hover,footer.site a:focus-visible{color:#fff;}
+  .foot-bottom{
+    margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;
+    font-size:.82rem;color:#8294b1;
+  }
+
+  /* toast + back to top */
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,120%);
+    background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:12px;
+    font-size:.9rem;font-weight:600;box-shadow:var(--shadow-lg);z-index:300;
+    opacity:0;transition:transform .28s ease,opacity .28s ease;pointer-events:none;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1;}
+  #toTop{
+    position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:14px;
+    background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+    box-shadow:0 12px 26px rgba(31,111,235,.38);z-index:200;
+    opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease,transform .2s ease;
+  }
+  #toTop.show{opacity:1;visibility:visible;}
+  #toTop:hover{transform:translateY(-3px);background:var(--brand-deep);}
+
+  /* favorite button */
+  .fav-btn{
+    display:inline-flex;align-items:center;gap:.45rem;
+    background:#fff;border:1px solid var(--line);color:var(--ink-2);
+    padding:.5rem 1rem;border-radius:11px;font-weight:700;font-size:.88rem;
+    cursor:pointer;font-family:inherit;transition:.18s ease;
+  }
+  .fav-btn:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .fav-btn[aria-pressed="true"]{background:rgba(0,179,164,.12);border-color:var(--accent);color:#056b62;}
+
+  /* ============ responsive ============ */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+    .device{transform:none;max-width:520px;margin-inline:auto;width:100%;}
+    .grid-3{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;}
+    .sc-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .split{grid-template-columns:1fr;gap:1.6rem;}
+    .cta-band{grid-template-columns:1fr;padding:1.8rem;}
+    .cta-actions{justify-content:flex-start;}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:1.6rem;}
+  }
+  @media (max-width:768px){
+    body{font-size:15.5px;}
+    nav.main{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow-lg);padding:.6rem 1rem 1rem;
+    }
+    nav.main.open{display:block;}
+    nav.main ul{flex-direction:column;gap:.15rem;}
+    nav.main a{padding:.7rem .8rem;border-radius:10px;}
+    .burger{display:flex;}
+    .nav-cta{display:none;}
+    .hero{padding:2.4rem 0 2.2rem;}
+    .hero-facts{gap:1.1rem;}
+    .fact b{font-size:1.2rem;}
+    section{padding:2.4rem 0;}
+    .grid-3,.grid-2{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;gap:1.5rem;}
+    .sc-grid{grid-template-columns:1fr;}
+    .search-box{margin-left:0;width:100%;}
+    .search-box input{width:100%;}
+    .filter-bar{gap:.4rem;}
+    .foot-grid{grid-template-columns:1fr;}
+    .foot-bottom{flex-direction:column;gap:.4rem;}
+    #toTop{right:.9rem;bottom:1rem;width:44px;height:44px;}
+    .cta-band{border-radius:16px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="云栖轻站 首页">
+      <span class="logo-mark" aria-hidden="true">云栖</span>
+      <span>云栖轻站</span>
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#why">核心优势</a></li>
+        <li><a href="#how">打开步骤</a></li>
+        <li><a href="#compat">兼容解析</a></li>
+        <li><a href="#scene">使用场景</a></li>
+        <li><a href="#detail">功能细节</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#how">立即在线打开</a>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>浏览器即开即用 · 免下载</span>
+        <h1 id="heroTitle"><span class="hl">9.1网页版无需安装直接打开</span></h1>
+        <p class="lead">
+          在浏览器地址栏输入网址，就能直接进入使用界面。无需下载安装包、无需配置运行环境、无需等待解压，手机、平板、电脑随开随用，打开的这一刻就是全部准备。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#how">查看打开步骤 →</a>
+          <button class="fav-btn" id="favBtn" type="button" aria-pressed="false">
+            <span aria-hidden="true">☆</span> <span id="favText">收藏本页</span>
+          </button>
+        </div>
+        <div class="hero-facts">
+          <div class="fact"><b>0</b><span>需要安装的组件</span></div>
+          <div class="fact"><b>~3s</b><span>首屏平均加载</span></div>
+          <div class="fact"><b>4 类</b><span>常用终端适配</span></div>
+          <div class="fact"><b>24h</b><span>在线可访问</span></div>
+        </div>
+      </div>
+
+      <div class="device" aria-hidden="true">
+        <div class="device-top">
+          <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+          <span class="url-pill">https:// 浏览器地址栏直接输入即可</span>
+        </div>
+        <div class="device-body">
+          <div class="mini-hero">
+            <b>网页版入口已就绪</b>
+            <small>无需安装 · 打开即用 · 多端同步</small>
+            <div class="mini-line"></div>
+            <div class="mini-line s"></div>
+          </div>
+          <div class="mini-tiles">
+            <div class="mini-tile"><em>◉</em>即时访问</div>
+            <div class="mini-tile"><em>◈</em>零安装</div>
+            <div class="mini-tile"><em>◎</em>云同步</div>
+          </div>
+          <div class="mini-tiles" style="grid-template-columns:1fr 1fr;">
+            <div class="mini-tile"><em>▤</em>浏览器兼容</div>
+            <div class="mini-tile"><em>◐</em>离线缓存</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY ===== -->
+  <section id="why" aria-labelledby="whyTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Why Browser</span>
+        <h2 id="whyTitle">为什么选择网页版直接打开</h2>
+        <p>“9.1网页版无需安装直接打开”最直接的价值，是把使用门槛压到最低：只要设备能上网、浏览器能运行，入口就在地址栏里。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">↯</div>
+          <h3>零安装零等待</h3>
+          <p>传统方式要先下载安装包、再走安装向导、最后完成初始化，网页版把这些环节全部省略，进入页面即可开始操作。</p>
+          <ul>
+            <li>不占用本地安装目录</li>
+            <li>不产生安装残留文件</li>
+            <li>更换设备无需重装</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◎</div>
+          <h3>多终端一致体验</h3>
+          <p>同一入口在电脑、平板与手机上都能打开，界面按屏幕宽度自动重排，核心功能与操作路径保持一致。</p>
+          <ul>
+            <li>电脑端适合深度操作</li>
+            <li>平板端适合移动查看</li>
+            <li>手机端适合随时处理</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◈</div>
+          <h3>更新即刷新即用</h3>
+          <p>网页版由服务端统一维护，功能更新后刷新页面即可获得新版本，不需要手动覆盖安装或反复升级。</p>
+          <ul>
+            <li>无版本错位困扰</li>
+            <li>无需手动打补丁</li>
+            <li>规则与界面同步生效</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW ===== -->
+  <section id="how" aria-labelledby="howTitle" style="background:linear-gradient(180deg,#ffffff,#f2f7ff);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Quick Start</span>
+        <h2 id="howTitle">四步完成在线打开</h2>
+        <p>整个过程不需要安装任何程序，按顺序做完这四步，基本就能稳定进入使用界面。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>选择浏览器</h3>
+          <p>使用较新版本的 Chrome、Edge、Safari 或 Firefox，桌面端与移动端均可，建议保持自动更新开启。</p>
+        </article>
+        <article class="step">
+          <h3>输入访问地址</h3>
+          <p>在地址栏完整输入入口网址并回车，避免通过来源不明的短链或二维码跳转，防止进入仿冒页面。</p>
+        </article>
+        <article class="step">
+          <h3>完成基础校验</h3>
+          <p>首次打开时页面会做一次轻量校验，确认网络与浏览器能力，通常只需数秒即可完成。</p>
+        </article>
+        <article class="step">
+          <h3>直接开始使用</h3>
+          <p>校验通过后进入主界面，可将入口加入书签或添加到主屏，下次打开一步到位。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMPAT ===== -->
+  <section id="compat" aria-labelledby="compatTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Compatibility</span>
+        <h2 id="compatTitle">浏览器与终端兼容解析</h2>
+        <p>网页版无需安装，因此“浏览器是否足够新”就成了唯一的硬性前提。下表按常见环境给出体验参考。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>兼容体验参考 · 桌面端与移动端通用建议</caption>
+          <thead>
+            <tr>
+              <th scope="col">浏览器</th>
+              <th scope="col">桌面端</th>
+              <th scope="col">移动端</th>
+              <th scope="col">体验说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chrome 最新版</td>
+              <td><span class="pill ok">流畅</span></td>
+              <td><span class="pill ok">流畅</span></td>
+              <td>渲染与脚本执行表现稳定，推荐作为首选环境。</td>
+            </tr>
+            <tr>
+              <td>Edge 最新版</td>
+              <td><span class="pill ok">流畅</span></td>
+              <td><span class="pill ok">流畅</span></td>
+              <td>基于同源内核，功能支持完整，兼容性良好。</td>
+            </tr>
+            <tr>
+              <td>Safari 16 及以上</td>
+              <td><span class="pill ok">流畅</span></td>
+              <td><span class="pill ok">流畅</span></td>
+              <td>移动端体验自然，注意关闭内容拦截插件产生的误拦。</td>
+            </tr>
+            <tr>
+              <td>Firefox 最新版</td>
+              <td><span class="pill ok">流畅</span></td>
+              <td><span class="pill mid">良好</span></td>
+              <td>主要功能完整，个别动效在低性能设备上会自动降级。</td>
+            </tr>
+            <tr>
+              <td>旧版内核浏览器</td>
+              <td><span class="pill mid">部分可用</span></td>
+              <td><span class="pill no">不建议</span></td>
+              <td>布局可能出现错位，建议升级后再使用以获得完整功能。</td>
+            </tr>
+            <tr>
+              <td>应用内嵌浏览器</td>
+              <td><span class="pill mid">视情况</span></td>
+              <td><span class="pill mid">视情况</span></td>
+              <td>部分内嵌环境限制剪贴板与存储，建议复制到系统浏览器打开。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE ===== -->
+  <section id="scene" aria-labelledby="sceneTitle" style="background:linear-gradient(180deg,#f2f7ff,#ffffff);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Scenarios</span>
+        <h2 id="sceneTitle">六类典型使用场景</h2>
+        <p>无需安装带来的便利，在不同场景里体现得并不一样。可以按标签筛选，也可以直接搜索场景名称。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="使用场景筛选">
+        <button class="chip" data-cat="all" aria-pressed="true" type="button">全部</button>
+        <button class="chip" data-cat="office" aria-pressed="false" type="button">办公</button>
+        <button class="chip" data-cat="study" aria-pressed="false" type="button">学习</button>
+        <button class="chip" data-cat="travel" aria-pressed="false" type="button">出行</button>
+        <div class="search-box">
+          <input type="search" id="sceneSearch" placeholder="搜索使用场景…" aria-label="搜索使用场景">
+        </div>
+      </div>
+      <div class="sc-grid" id="sceneGrid">
+        <article class="sc-card" data-cat="office" tabindex="0">
+          <h3>临时电脑办公</h3>
+          <p>借用他人的电脑或会议室公用机，不适合安装软件，打开浏览器输入网址即可完成关键操作。</p>
+        </article>
+        <article class="sc-card" data-cat="study" tabindex="0">
+          <h3>机房与图书馆</h3>
+          <p>公共设备通常禁止安装程序，网页版直接打开的方式天然适配这类受控环境。</p>
+        </article>
+        <article class="sc-card" data-cat="travel" tabindex="0">
+          <h3>出差与旅途</h3>
+          <p>手机、平板即可访问，不依赖特定设备，换机器也不影响继续处理。</p>
+        </article>
+        <article class="sc-card" data-cat="office" tabindex="0">
+          <h3>跨系统协作</h3>
+          <p>Windows、macOS、Linux 与移动系统使用同一入口，减少环境差异带来的沟通成本。</p>
+        </article>
+        <article class="sc-card" data-cat="study" tabindex="0">
+          <h3>轻度试用评估</h3>
+          <p>在正式决定前先通过网页版体验核心流程，无需承担安装与卸载的额外成本。</p>
+        </article>
+        <article class="sc-card" data-cat="travel" tabindex="0">
+          <h3>多设备接力</h3>
+          <p>电脑上开始、手机上继续，网页版在同一个账号体系内保持状态同步。</p>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的使用场景，换个关键词试试，或点击“全部”查看完整列表。</p>
+    </div>
+  </section>
+
+  <!-- ===== DETAIL ===== -->
+  <section id="detail" aria-labelledby="detailTitle">
+    <div class="wrap split">
+      <div>
+        <span class="sec-tag">Inside</span>
+        <h2 id="detailTitle">网页版打开后的功能细节</h2>
+        <p style="color:var(--ink-2);margin-top:0;">
+          “无需安装”并不意味着功能被裁剪。网页版把重活交给服务端，把轻活留给浏览器，因此在保持入口轻便的同时，常规操作依然完整。
+        </p>
+        <ul class="feature-list">
+          <li>
+            <span class="num" aria-hidden="true">1</span>
+            <div><b>本地零写入</b><span>不向系统安装目录写入文件，退出后不留下安装痕迹，适合共享设备使用。</span></div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">2</span>
+            <div><b>会话内保持状态</b><span>在允许的存储范围内记住必要偏好，刷新后无需重新配置常用项。</span></div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">3</span>
+            <div><b>自适应布局</b><span>窄屏自动切换单列结构，按钮与输入区域放大，触控操作更顺手。</span></div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">4</span>
+            <div><b>轻量加载策略</b><span>非关键资源延后加载，弱网环境下优先保证主流程可交互。</span></div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">5</span>
+            <div><b>统一账号入口</b><span>同一账号在不同终端登录，历史与偏好保持一致，减少重复设置。</span></div>
+          </li>
+        </ul>
+      </div>
+      <figure class="figure">
+        <svg viewBox="0 0 520 340" role="img" aria-labelledby="svgTitle svgDesc" style="width:100%;height:auto;border-radius:12px;display:block;background:#fff;">
+          <title id="svgTitle">网页版在浏览器中直接打开的流程示意</title>
+          <desc id="svgDesc">示意图展示从输入网址、加载页面、校验环境到进入主界面的四个环节。</desc>
+          <rect x="0" y="0" width="520" height="340" fill="#ffffff"/>
+          <rect x="24" y="24" width="472" height="40" rx="10" fill="#eef4ff"/>
+          <circle cx="46" cy="44" r="5" fill="#ff6058"/><circle cx="64" cy="44" r="5" fill="#ffbd2e"/><circle cx="82" cy="44" r="5" fill="#28c840"/>
+          <rect x="104" y="34" width="330" height="20" rx="7" fill="#ffffff" stroke="#dbe3f0"/>
+          <text x="118" y="48" font-size="11" fill="#6a7891" font-family="sans-serif">地址栏 · 输入网址直接访问</text>
+          <line x1="260" y1="64" x2="260" y2="96" stroke="#c9d8f2" stroke-width="2" stroke-dasharray="4 4"/>
+          <polygon points="260,104 254,94 266,94" fill="#c9d8f2"/>
+          <rect x="60" y="110" width="400" height="58" rx="12" fill="#1f6feb"/>
+          <text x="86" y="136" font-size="14" fill="#ffffff" font-family="sans-serif" font-weight="bold">加载页面资源</text>
+          <text x="86" y="154" font-size="11" fill="#d6e5ff" font-family="sans-serif">无需安装 · 直接请求</text>
+          <rect x="60" y="182" width="400" height="58" rx="12" fill="#e8f0ff" stroke="#c9d8f2"/>
+          <text x="86" y="208" font-size="14" fill="#0b3d91" font-family="sans-serif" font-weight="bold">环境能力校验</text>
+          <text x="86" y="226" font-size="11" fill="#3b4a66" font-family="sans-serif">检测浏览器版本与网络状态</text>
+          <rect x="60" y="254" width="400" height="58" rx="12" fill="#00b3a4"/>
+          <text x="86" y="280" font-size="14" fill="#ffffff" font-family="sans-serif" font-weight="bold">进入主界面</text>
+          <text x="86" y="298" font-size="11" fill="#d3f6f2" font-family="sans-serif">开始使用 · 无安装步骤</text>
+        </svg>
+        <figcaption>示意图：从地址栏输入到进入主界面，全程跳过安装环节</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== SAFETY ===== -->
+  <section aria-labelledby="safeTitle" style="background:linear-gradient(180deg,#ffffff,#eef4ff);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Safety</span>
+        <h2 id="safeTitle">识别正规入口与安全提示</h2>
+        <p>无需安装的入口容易被人仿冒，记住下面三条，能规避绝大多数风险。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">✓</div>
+          <h3>核对完整域名</h3>
+          <p>打开后先看地址栏域名是否完整一致，警惕多字母、少字母或添加了奇怪后缀的相似域名。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⌘</div>
+          <h3>拒绝运行提示</h3>
+          <p>网页版本不需要下载任何运行组件。若页面提示“必须先安装插件才能使用”，应立即关闭。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◐</div>
+          <h3>不在公共设备登录</h3>
+          <p>在临时设备上使用后及时退出账号并清理会话，避免个人信息遗留在公用浏览器中。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap faq">
+      <div class="sec-head" style="text-align:center;max-width:46rem;margin-inline:auto;">
+        <span class="sec-tag">FAQ</span>
+        <h2 id="faqTitle">关于无需安装直接打开的常见问答</h2>
+        <p>把使用中最常被问到的几个问题集中在这里，点击标题即可展开答案。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" type="button">
+          <span>网页版真的完全不需要安装任何东西吗？</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>是的。入口以网页形式提供，浏览器本身即可完成全部承载，不需要下载安装包，也不需要额外的运行组件或插件。只要浏览器版本较新、网络可访问，就能直接打开使用。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" type="button">
+          <span>手机上打开和在电脑上打开有什么差别？</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>核心入口和账号体系一致，差别主要体现在交互方式。电脑端屏幕更宽，适合同时查看较多内容；手机端界面会自动切换为单列布局，按钮与输入区域更大，更适合触控与碎片化处理。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" type="button">
+          <span>打开后页面空白或者加载很慢怎么办？</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>先检查网络是否稳定，再尝试强制刷新页面。若使用应用内嵌浏览器打开，建议复制链接到系统自带浏览器中访问。仍无改善时，可清理一次浏览器缓存后重试，通常能解决大部分加载异常。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" type="button">
+          <span>换一台电脑后数据还在吗？</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>在同一账号体系下登录，常用偏好与进行中的内容会保持同步，换设备后无需重新配置。若未登录，仅保存在当前浏览器会话中的临时状态会在更换设备后失效。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" type="button">
+          <span>办公电脑禁止安装软件，可以用吗？</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>这正是无需安装方式的典型适用场景。只要所在网络允许访问对应地址、浏览器版本满足基本要求，就可以直接使用，不会在系统中留下安装记录。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" type="button">
+          <span>能不能把入口固定到桌面或手机主屏？</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>可以。电脑端可将页面加入浏览器书签栏；手机端在浏览器菜单中选择“添加到主屏幕”，之后从图标一键进入，不必每次手动输入网址。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section aria-labelledby="ctaTitle" style="padding-top:0;">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="ctaTitle">现在就在浏览器里打开</h2>
+          <p>不需要下载、不需要安装，输入网址的那一刻，准备工作就已经结束了。记得把入口收藏好，下次一步打开。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#how">查看步骤</a>
+          <button class="btn btn-ghost" id="copyBtn" type="button">复制页面链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="云栖轻站 返回顶部">
+          <span class="logo-mark" aria-hidden="true">云栖</span>
+          <span>云栖轻站</span>
+        </a>
+        <p>专注浏览器在线访问体验，帮助用户理解 9.1网页版无需安装直接打开 的使用方式、兼容条件与安全注意事项。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#why">核心优势</a></li>
+          <li><a href="#how">打开步骤</a></li>
+          <li><a href="#compat">兼容解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>深入了解</h4>
+        <ul>
+          <li><a href="#scene">使用场景</a></li>
+          <li><a href="#detail">功能细节</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用提示</h4>
+        <ul>
+          <li><a href="#how">保持浏览器更新</a></li>
+          <li><a href="#top">加入书签快速访问</a></li>
+          <li><a href="#faq">公共设备及时退出</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 云栖轻站 · 浏览器在线访问说明</span>
+      <span>页面内容为使用指引，请以实际访问入口为准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var burger = document.getElementById('burger');
+  var mainNav = document.getElementById('mainNav');
+  if(burger && mainNav){
+    burger.addEventListener('click', function(){
+      var open = mainNav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    });
+    mainNav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 收藏状态切换 ---------- */
+  var favBtn = document.getElementById('favBtn');
+  var favText = document.getElementById('favText');
+  if(favBtn){
+    favBtn.addEventListener('click', function(){
+      var on = favBtn.getAttribute('aria-pressed') === 'true';
+      favBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      favBtn.querySelector('span').textContent = on ? '☆' : '★';
+      if(favText) favText.textContent = on ? '收藏本页' : '已收藏';
+      showToast(on ? '已取消收藏' : '已添加到收藏');
+    });
+  }
+
+  /* ---------- 复制链接 ---------- */
+  var copyBtn = document.getElementById('copyBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly','');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); showToast('链接已复制，可粘贴分享'); }
+        catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制，可粘贴分享');
+        }).catch(fallback);
+      }else{
+        fallback();
+      }
+    });
+  }
+
+  /* ---------- FAQ 展开折叠 ---------- */
+  var faqBtns = document.querySelectorAll('.faq-q');
+  Array.prototype.forEach.call(faqBtns, function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var panel = btn.nextElementSibling;
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if(panel){
+        if(expanded){
+          panel.style.maxHeight = '0px';
+        }else{
+          panel.style.maxHeight = panel.scrollHeight + 40 + 'px';
+        }
+      }
+    });
+  });
+
+  /* ---------- 场景标签筛选 + 搜索过滤 ---------- */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#sceneGrid .sc-card');
+  var searchInput = document.getElementById('sceneSearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var visible = 0;
+    Array.prototype.forEach.call(cards, function(card){
+      var catOk = (currentCat === 'all') || (card.getAttribute('data-cat') === currentCat);
+      var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = catOk && textOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(emptyTip) emptyTip.classList.toggle('show', visible === 0);
+  }
+
+  Array.prototype.forEach.call(chips, function(chip){
+    chip.addEventListener('click', function(){
+      Array.prototype.forEach.call(chips, function(c){
+        c.setAttribute('aria-pressed','false');
+      });
+      chip.setAttribute('aria-pressed','true');
+      currentCat = chip.getAttribute('data-cat') || 'all';
+      applyFilter();
+    });
+  });
+
+  if(searchInput){
+    searchInput.addEventListener('input', applyFilter);
+    searchInput.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+    });
+  }
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if(toTop){
+    window.addEventListener('scroll', function(){
+      if(window.scrollY > 480){ toTop.classList.add('show'); }
+      else{ toTop.classList.remove('show'); }
+    }, {passive:true});
+    toTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+
+})();
+</script>
+</body>
+  </html>
